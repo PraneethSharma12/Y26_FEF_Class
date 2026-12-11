@@ -9,22 +9,31 @@ document.getElementById("result").innerHTML =
     "Name: "+ name + " <br> Age: "+ age;
 
     document.write("Name: "+name+ "<br>");
-    document.write("Age: "+age);
+    document.write("Age: "+age+ "<br>");
 
     function greet(){
         alert("Hello Students");
     }
 
-    // ================= DIGITAL CLOCK =================
-// Updates the dashboard clock with the current system time.
-function updateClock() {
- // Finds the clock element in the HTML.
- const clock = document.getElementById("clock");
+    let s_name = "Sharma";
+    let c1 =95;
+    let c2 = 94;
+    let c3 = 97;
 
-// Displays the current time.
-if (clock) clock.textContent = new Date().toLocaleTimeString();
-}
-// Calls the clock function immediately.
-updateClock();
-// Repeats the clock update every one second (1000 milliseconds).
-setInterval(updateClock, 1000);
+    //function declaration
+    function Total(a,b,c){
+        return a+b+c;
+    }
+    function Average(s){
+        return s/3;
+    } 
+
+    //function calling
+
+    let sum = Total(c1,c2,c3);
+
+    let avg = Average(sum);
+
+
+document.write("Total value is "+sum+ "<br>");
+document.write("Average value is" +avg);

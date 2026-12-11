@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration form</title>
+</head>
+<body>
+    <h1>Student Registration Form</h1>
+    <form action="login.html" method="get" onsubmit="return validateform()">
+    
+        <label>Student Name:</label>
+  <input type="text" id="name" placeholder="Enter your name"><br><br>
+
+    <label>Email Address:</label>
+    <input type="text" id="email"
+        placeholder="Enter your email"><br><br>
+
+        <label>Mobile Number:</label>
+    <input type="number" id="mobile"
+        placeholder="Enter 10 digit moible number"><br><br>
+
+        <label>Age:</label>
+    <input type="number" id="age"
+        placeholder="Enter your age"><br><br>
+
+    <label>Password:</label>
+    <input type="password" id="password"
+        placeholder="Enter  password"><br><br>
+
+        <label>Confirm Password:</label>
+    <input type="password" id="confirmPassword"
+        placeholder="Re-enter password"><br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <script>
+        function validateform(){
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let mobile = document.getElementById("mobile").value.trim();
+            let age = document.getElementById("age").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            if(name === ""){
+                alert("Please enter name");
+                return false;
+            }
+
+            let emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if(!emailPattern.test(email)){
+                    alert("Please enter a valid email address");
+                    return false;
+                }
+
+                let mobilePattern= /^[0-9]{10}$/;
+
+                if(!mobilePattern.test(mobile)){
+                    alert("Mobile number must contain 10 digits");
+                    return false;
+                }
+
+                if(age===""||age<18||age>60){
+                    alert("Age must be between 18 and 60");
+                    return false;
+                }
+
+                if(password.length<8){
+                    alert("password must contain at least 8 characters");
+                    return false;
+                }
+
+                if(password!=confirmPassword){
+                    alert("Passwords must match");
+                    return false;
+                }
+                alert("Registration successful");
+                return true;
+        }   
+    </script>
+</body>
+</html>
